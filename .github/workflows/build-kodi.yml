@@ -348,6 +348,36 @@ jobs:
           else
             echo "ℹ️ No custom splash found (kodi-config/splash.png) — using default"
           fi
+```yaml
+      - name: Zenko theme (vermelho) + busy logo (anjo)
+        run: |
+          set -euo pipefail
+          SKIN=~/kodi/addons/skin.estuary
+          COLORS="$SKIN/colors/defaults.xml"
+          if [ -f "$COLORS" ]; then
+            sed -i 's|<color name="primary_background">[^<]*</color>|<color name="primary_background">FF6B1414</color>|' "$COLORS"
+            sed -i 's|<color name="secondary_background">[^<]*</color>|<color name="secondary_background">33C40300</color>|' "$COLORS"
+            sed -i 's|<color name="dialog_header_tint">[^<]*</color>|<color name="dialog_header_tint">FF7A0D16</color>|' "$COLORS"
+            sed -i 's|<color name="button_focus">[^<]*</color>|<color name="button_focus">FFE01E26</color>|' "$COLORS"
+            sed -i 's|<color name="button_alt_focus">[^<]*</color>|<color name="button_alt_focus">80E01E26</color>|' "$COLORS"
+            echo "Cores Zenko aplicadas:"
+            grep -E 'primary_background|secondary_background|dialog_header_tint|button_focus|button_alt_focus' "$COLORS"
+          else
+            echo "AVISO: defaults.xml nao achado em $COLORS"
+          fi
+          if [ -f "${{ github.workspace }}/kodi-config/busy-anjo.png" ]; then
+            mkdir -p "$SKIN/media"
+            cp "${{ github.workspace }}/kodi-config/busy-anjo.png" "$SKIN/media/busy-anjo.png"
+            for d in "$SKIN/xml" "$SKIN/1080i"; do
+              if [ -d "$d" ] && [ -f "${{ github.workspace }}/kodi-config/DialogBusy-zenko.xml" ]; then
+                cp "${{ github.workspace }}/kodi-config/DialogBusy-zenko.xml" "$d/DialogBusy.xml"
+                echo "DialogBusy Zenko aplicado em $d/DialogBusy.xml"
+              fi
+            done
+          else
+            echo "AVISO: busy-anjo.png nao achado em kodi-config/"
+          fi
+```
 
       - name: Stage pre-installed addons
         run: |
