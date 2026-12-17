@@ -1,27 +1,17 @@
-# addons.txt — Pre-installed addons
-# ─────────────────────────────────────────────────────────────
-# Add one addon ZIP download URL per line.
-# Lines starting with # are ignored.
-#
-# Find addon ZIPs at:
-#   https://mirrors.kodi.tv/addons/omega/        (for Omega builds)
-#   https://mirrors.kodi.tv/addons/nexus/        (for Nexus builds)
-#
-# HOW TO FIND THE RIGHT URL:
-#   1. Go to the mirror URL for your Kodi version above
-#   2. Click into the addon folder (e.g. plugin.video.youtube/)
-#   3. Copy the link to the latest .zip file
-#
-# EXAMPLES (remove the # to enable):
-#
-# Doomzday Repo
-https://doomzdayteam.github.io/doomzday/repository.doomzday-1.1.0.zip
-#
-# Skin: Estuary (default skin, already included)
-# https://mirrors.kodi.tv/addons/omega/skin.estuary/skin.estuary-2.1.16.zip
-#
-# Skin: Aeon Nox
-# https://mirrors.kodi.tv/addons/omega/skin.aeon.nox.silvo/skin.aeon.nox.silvo-5.10.9.zip
-#
-# Skin shortcuts helper
-# https://mirrors.kodi.tv/addons/omega/script.skinshortcuts/script.skinshortcuts-1.0.23.zip
+# Zenko — addons.txt final (proposto)
+# So REPOSITORIOS embutidos. Os addons se instalam/atualizam de dentro deles sozinhos.
+# Conferido em 16/dez/2026 pela BRUNai (identidade, versao, indice e compatibilidade).
+
+# BrazucaPlay Repo v1.5 (oficial deles) — indice Matrix (Kodi 19+) cobre Omega/Piers.
+# Addon principal: plugin.video.BrazucaPlay.Matrix v2.1.4
+# Depende de: script.module.six, kodi-six, requests, simplejson (+ inputstream.ffmpegdirect e inputstreamhelper opcionais)
+https://skyrisk.github.io/brazucaplay/addons/repository.BrazucaPlay.zip
+
+# Vikings Repo v3.33 (oficial deles) — dir Matrix+ (19+) sem teto: cobre Omega/Piers.
+# Agregador: 76 entradas no indice (outros repos + addons BR, incl. ResolveURL via Gujal00).
+# NAO embute os 76 addons no APK: so o repo-zip (~1,3 MB). O resto instala pelo menu, sob demanda.
+https://vikingskoditeam.github.io/matrix/vkkodi.repo/vkkodi.repo-3.33.zip
+
+# REMOVIDO da lista enxuta: Doomzday (so volta se o dono pedir explicitamente).
+# PVR IPTV Simple Client e InputStream Adaptive NAO vao aqui: sao binarios por aparelho
+# (arm64/armv7) do repo oficial do Kodi — instalam por dentro e atualizam sozinhos.

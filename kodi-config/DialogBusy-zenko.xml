@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DialogBusy Zenko: substitui o spinner girando pela logo do anjo barbudo, grande e sem girar (pulso suave de opacidade). Base: DialogBusy.xml do Estuary (Piers/Omega). -->
+<window>
+	<animation effect="fade" end="100" time="560">WindowOpen</animation>
+	<animation effect="fade" start="100" end="0" time="240">WindowClose</animation>
+	<controls>
+		<control type="group">
+			<visible>String.IsEmpty(Window(Home).Property(script.cinemavision.running))</visible>
+			<animation effect="fade" time="400">VisibleChange</animation>
+			<visible>!Window.IsActive(startup) + !Player.Caching</visible>
+			<control type="image">
+				<texture>colors/black.png</texture>
+				<include>FullScreenDimensions</include>
+				<animation effect="fade" start="100" end="70" time="0" condition="true">Conditional</animation>
+				<animation effect="fade" start="100" end="0" time="0" condition="Window.IsVisible(fullscreenvideo) | Window.IsVisible(FullscreenGame)">Conditional</animation>
+			</control>
+			<control type="group">
+				<depth>DepthMax</depth>
+				<centerleft>50%</centerleft>
+				<centertop>50%</centertop>
+				<width>540</width>
+				<height>480</height>
+				<control type="image">
+					<centerleft>50%</centerleft>
+					<centertop>50%</centertop>
+					<width>540</width>
+					<height>480</height>
+					<aspectratio>keep</aspectratio>
+					<texture>busy-anjo.png</texture>
+					<animation effect="fade" start="55" end="100" time="750" loop="true" reversible="true" condition="true">Conditional</animation>
+				</control>
+			</control>
+		</control>
+	</controls>
+</window>
