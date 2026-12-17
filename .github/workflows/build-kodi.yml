@@ -348,7 +348,7 @@ jobs:
           else
             echo "ℹ️ No custom splash found (kodi-config/splash.png) — using default"
           fi
-```yaml
+
       - name: Zenko theme (vermelho) + busy logo (anjo)
         run: |
           set -euo pipefail
@@ -377,7 +377,6 @@ jobs:
           else
             echo "AVISO: busy-anjo.png nao achado em kodi-config/"
           fi
-```
 
       - name: Stage pre-installed addons
         run: |
